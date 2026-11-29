@@ -278,7 +278,7 @@
      }        
   },
     {
-    "name": "High Number of different Destination Ports",
+        "name": "High Number of different Destination Ports",
         "description": "This visual shows the number of unique ports targeted per ASN - useful to identify port scanning",
         "tags": [
             "port scan",
@@ -308,6 +308,37 @@
             },
             "createdAt": "2026-07-23T13:09:52.618Z",
             "updatedAt": "2026-07-23T13:10:14.888Z"
+        }
+    },
+    {
+        "name": "Windows Top Accounts with Failed Logons",
+        "description": "Displays users with the most login failures per host",
+        "tags": [
+            "Failed logins",
+            "User"
+        ],
+        "export": { 
+            "type": "vertical_bar",
+            "config": {
+                "title": "Windows Top Accounts with Failed Logons",
+                "index": "winlogbeat-*",
+                "query": "event.code:4625",
+                "field": "winlog.cybersift.TargetUserNameNormalized",
+                "fields": [],
+                "sourceField": "",
+                "destinationField": "",
+                "metric": {},
+                "split": [
+                  "host.name"
+                ],
+                "timeRange": {
+                  "from": "now-7d",
+                  "to": "now"
+                },
+                "globalQuery": ""
+              },
+              "createdAt": "2026-11-29T12:55:04.404Z",
+              "updatedAt": "2026-11-29T12:56:25.283Z"
         }
     }
 ]    
